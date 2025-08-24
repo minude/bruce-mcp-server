@@ -1,0 +1,19 @@
+server:
+  port: 8080  # 服务器端口配置
+
+spring:
+  application:
+    name: bruce-mcp-server
+  ai:
+    mcp:
+      server:
+        name: my-weather-server
+        version: 1.0.0
+        type: ASYNC
+        instructions: "This server provides weather information tools and resources"
+        sse-message-endpoint: /mcp/messages
+        capabilities:
+          tool: true
+          resource: true
+          prompt: true
+          completion: true
