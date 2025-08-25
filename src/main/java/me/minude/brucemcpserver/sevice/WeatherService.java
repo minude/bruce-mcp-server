@@ -20,8 +20,7 @@ public class WeatherService {
 
     private static final String OPEN_METEO_URL = "https://api.open-meteo.com/v1";
 
-    @Autowired
-    private RestTemplate restTemplate;
+    private final RestTemplate restTemplate;
 
     @Tool(description = "根据经纬度获取天气预报")
     public String getWeatherForecastByLocation(
