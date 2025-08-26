@@ -4,7 +4,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.tool.annotation.Tool;
 import org.springframework.ai.tool.annotation.ToolParam;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -22,6 +21,14 @@ public class WeatherService {
 
     private final RestTemplate restTemplate;
 
+    /**
+     * 根据经纬度获取天气预报
+     * 外部接口 json 返回结构较为清晰，大模型可以理解。如果遇到复杂 API，可在description中写明 json 的返回结构
+     *
+     * @param latitude  纬度
+     * @param longitude 经度
+     * @return /
+     */
     @Tool(description = "根据经纬度获取天气预报")
     public String getWeatherForecastByLocation(
             @ToolParam(description = "纬度，例如：39.9042") String latitude,
