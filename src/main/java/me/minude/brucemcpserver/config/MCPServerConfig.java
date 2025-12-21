@@ -1,5 +1,7 @@
 package me.minude.brucemcpserver.config;
 
+import me.minude.brucemcpserver.sevice.EnvService;
+import me.minude.brucemcpserver.sevice.TrainOrderService;
 import me.minude.brucemcpserver.sevice.WeatherService;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.method.MethodToolCallbackProvider;
@@ -16,9 +18,11 @@ import org.springframework.web.client.RestTemplate;
 public class MCPServerConfig {
 
     @Bean
-    public ToolCallbackProvider weatherTools(WeatherService weatherService) {
+    public ToolCallbackProvider weatherTools(WeatherService weatherService,
+                                             TrainOrderService trainOrderService,
+                                             EnvService envService) {
         return MethodToolCallbackProvider.builder()
-                .toolObjects(weatherService)
+                .toolObjects(weatherService, trainOrderService, envService)
                 .build();
     }
 

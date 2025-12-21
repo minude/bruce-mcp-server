@@ -1,0 +1,34 @@
+tools:
+  - name: "get_user_info"
+    description: "根据用户ID获取用户信息"
+    executorType: "HTTP"
+    inputSchema:
+      type: "object"
+      properties:
+        userId:
+          type: "string"
+          description: "用户的唯一标识符"
+      required: ["userId"]
+    executorConfig:
+      url: "https://api.example.com/users/{userId}"
+      method: "GET"
+      headers:
+        Authorization: "Bearer {{secretToken}}"
+        Content-Type: "application/json"
+
+  - name: "get_products"
+    description: "获取产品列表"
+    executorType: "HTTP"
+    inputSchema:
+      type: "object"
+      properties:
+        category:
+          type: "string"
+          description: "产品类别"
+        limit:
+          type: "number"
+          description: "返回结果的数量限制"
+      required: []
+    executorConfig:
+      url: "https://api.example.com/products"
+      method: "GET"
